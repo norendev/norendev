@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030308">
+<meta name="description" content="Noren — Independent Software Developer. Développement d'applications et de logiciels en Rust et Python.">
+<title>Noren — Independent Software Developer</title>
+<style>
+:root{
+  --bg:#030308;
+  --cyan:#22e6ff;
+  --violet:#a66bff;
+  --pink:#ff5fd2;
+  --blue:#5aa2ff;
+  --green:#5dffb0;
+  --text:#d5dbf0;
+  --dim:#7f88a8;
+  --line:rgba(90,162,255,.65);
+  --font:"SF Mono","SFMono-Regular",ui-monospace,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.65;
+  min-height:100vh;overflow-x:hidden;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+  padding-bottom:calc(70px + env(safe-area-inset-bottom));
+}
+::selection{background:rgba(166,107,255,.45);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+/* ---------- Fond ---------- */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.nebula{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60vmax 40vmax at 12% 8%,rgba(34,230,255,.07),transparent 60%),
+    radial-gradient(55vmax 45vmax at 92% 35%,rgba(166,107,255,.09),transparent 60%),
+    radial-gradient(50vmax 40vmax at 50% 112%,rgba(90,162,255,.07),transparent 60%);
+}
+.glow{
+  position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+  pointer-events:none;z-index:1;will-change:transform;
+  background:radial-gradient(circle,rgba(34,230,255,.08),rgba(166,107,255,.05) 40%,transparent 70%);
+}
+.scan{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.3;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.016) 0,rgba(255,255,255,.016) 1px,transparent 1px,transparent 3px)}
+.vignette{position:fixed;inset:0;z-index:49;pointer-events:none;background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55) 100%)}
+
+/* ---------- Header ---------- */
+header.top{
+  position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  background:linear-gradient(to bottom,rgba(3,3,8,.82),rgba(3,3,8,0));
+}
+.top-in{max-width:920px;margin:0 auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{color:#fff;font-weight:700;font-size:14px;letter-spacing:.03em}
+.logo .p{color:var(--blue)}
+.logo .u{color:var(--violet)}
+nav.links{display:flex;gap:2px}
+nav.links a{font-size:12.5px;color:var(--dim);padding:5px 9px;transition:.25s;white-space:nowrap}
+nav.links a::before{content:"[ ";color:rgba(90,162,255,.5)}
+nav.links a::after{content:" ]";color:rgba(90,162,255,.5)}
+nav.links a:hover,nav.links a.on{color:var(--cyan);text-shadow:0 0 12px rgba(34,230,255,.6)}
+
+/* ---------- Hero ---------- */
+#home{
+  position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:90px 18px 120px;
+}
+.kicker{font-size:12px;color:var(--dim);letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+.kicker b{color:var(--green);font-weight:500}
+.banner{
+  font-family:var(--font);font-weight:700;white-space:pre;line-height:1.02;text-align:left;
+  font-size:min(4.8vw,40px);
+  background:linear-gradient(100deg,#22e6ff,#a66bff 40%,#ff5fd2 65%,#22e6ff);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:shift 9s linear infinite;
+  filter:drop-shadow(0 0 12px rgba(34,230,255,.35)) drop-shadow(0 0 28px rgba(166,107,255,.3));
+  cursor:default;transition:transform .2s;
+}
+.banner.fx{transform:translateX(3px);filter:drop-shadow(-3px 0 0 rgba(34,230,255,.8)) drop-shadow(3px 0 0 rgba(255,95,210,.8))}
+@keyframes shift{to{background-position:200% 0}}
+.hello{margin-top:26px;font-size:clamp(14px,2.8vw,19px);color:var(--text);min-height:1.7em}
+.hello .pf{color:var(--violet)}
+.cursor{display:inline-block;width:.6em;height:1.05em;background:var(--cyan);vertical-align:-.16em;margin-left:3px;animation:blink 1s steps(1) infinite;box-shadow:0 0 10px var(--cyan)}
+@keyframes blink{50%{opacity:0}}
+.tagline{margin-top:12px;max-width:520px;color:var(--dim);font-size:13.5px}
+.scrollhint{
+  position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));text-align:center;font-size:15px;color:var(--text);
+  text-shadow:0 0 14px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.9);
+}
+.scrollhint span{display:inline-block;animation:bob 1.8s ease-in-out infinite;color:var(--cyan)}
+.scrollhint i{font-style:normal;color:var(--blue)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ---------- Sections / boîtes ---------- */
+.wrap{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:0 20px}
+.sect{padding:26px 0}
+fieldset.box{
+  display:block;min-width:0;min-inline-size:0;border:1px solid var(--line);border-radius:0;padding:10px 26px 28px;
+  background:rgba(3,4,12,.74);position:relative;scroll-margin-top:70px;
+  box-shadow:0 0 50px -20px rgba(90,162,255,.5),inset 0 0 40px -30px rgba(90,162,255,.4);
+  transition:border-color .4s,box-shadow .4s;
+}
+fieldset.box:hover{border-color:rgba(34,230,255,.85);box-shadow:0 0 60px -16px rgba(34,230,255,.45),inset 0 0 40px -30px rgba(34,230,255,.35)}
+fieldset.box>legend{margin-left:-8px;padding:0 10px;font-size:16px;color:var(--blue);letter-spacing:.02em}
+.lg{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:600}
+
+.prompt{font-size:clamp(16px,4.3vw,25px);line-height:1.45;margin:8px 0 14px;color:#fff;word-break:break-word;min-height:1.45em}
+.prompt .u{
+  background:linear-gradient(90deg,#6cb6ff,#b58cff 70%,#ff8ad8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:600;
+}
+.prompt .u.g{background:linear-gradient(90deg,#5dffb0,#9dffd6);-webkit-background-clip:text;background-clip:text}
+.prompt .sep{color:var(--dim)}
+.prompt .cur{display:none;width:.55em;height:1em;background:var(--cyan);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+.prompt.typing .cur{display:inline-block}
+.js .out{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+.js .out.show{opacity:1;transform:none}
+
+.emblem{
+  color:var(--blue);text-shadow:0 0 12px rgba(90,162,255,.6);line-height:1.15;text-align:center;font-size:clamp(13px,3.6vw,17px);
+  margin:8px 0 26px;font-family:var(--font);
+}
+.emblem .core{color:#fff;text-shadow:0 0 14px var(--cyan),0 0 4px #fff;animation:core 2.4s ease-in-out infinite}
+@keyframes core{0%,100%{opacity:1}50%{opacity:.35}}
+.big{font-size:clamp(19px,5.4vw,30px);line-height:1.5;color:#eef1ff;margin:4px 0 28px}
+.big .hl{color:var(--cyan);text-shadow:0 0 18px rgba(34,230,255,.45)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;font-size:clamp(13px,3.4vw,15px)}
+.kv dt{color:var(--dim)}
+.kv dd{color:var(--text);min-width:0}
+
+/* ---------- Heatmap & git ---------- */
+pre.a{font-family:var(--font);font-size:clamp(12px,3.2vw,13.5px);line-height:1.6;white-space:pre;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+pre.a::-webkit-scrollbar{height:4px}
+pre.a::-webkit-scrollbar-thumb{background:rgba(140,150,255,.25)}
+.gc{color:var(--cyan)}.gv{color:var(--violet)}.gg{color:var(--green)}.gd{color:var(--dim)}.gy{color:#f5c76b}.gp{color:var(--pink)}.gb{color:var(--blue)}
+
+/* ---------- Skills ---------- */
+
+/* ---------- Projets ---------- */
+
+/* ---------- Contact ---------- */
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{
+  display:inline-block;padding:10px 16px;border:1px solid var(--line);background:rgba(90,162,255,.06);color:#fff;font-size:13.5px;transition:.3s;cursor:pointer;
+}
+.btn::before{content:"[ ";color:var(--blue)}.btn::after{content:" ]";color:var(--blue)}
+.btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 26px -4px rgba(34,230,255,.55);transform:translateY(-2px)}
+a.ln2{color:var(--cyan);border-bottom:1px dashed rgba(34,230,255,.5)}
+a.ln2:hover{color:#fff}
+
+/* ---------- Terminal interactif ---------- */
+.tbody{height:340px;overflow-y:auto;font-size:13.5px;line-height:1.6;padding:4px 2px 8px;cursor:text;-webkit-overflow-scrolling:touch}
+.tbody::-webkit-scrollbar{width:8px}
+.tbody::-webkit-scrollbar-thumb{background:rgba(140,150,255,.25)}
+.ln{white-space:pre-wrap;word-break:break-word;animation:ln .25s ease both}
+@keyframes ln{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ln .c{color:var(--cyan)}.ln .v{color:var(--violet)}.ln .d{color:var(--dim)}.ln .gr{color:var(--green)}.ln .p{color:var(--pink)}.ln .w{color:#fff}
+.ln a{color:var(--cyan);border-bottom:1px dashed rgba(34,230,255,.5)}
+.ln.gap{height:.6em}
+.pl{display:flex;align-items:center;gap:8px;padding:8px 2px 4px;border-top:1px dashed rgba(90,162,255,.3);font-size:13.5px}
+.ps{color:var(--green);white-space:nowrap}
+.ps .at{color:var(--dim)}.ps .sg{color:var(--violet)}.ps .pa{color:var(--cyan)}
+#cmd{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-family:var(--font);font-size:16px;caret-color:var(--cyan);padding:0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:12px;padding:5px 11px;border:1px solid rgba(90,162,255,.4);background:rgba(20,24,55,.5);color:var(--text);cursor:pointer;transition:.25s}
+.chip:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 16px rgba(34,230,255,.3)}
+.chip::before{content:"$ ";color:var(--violet)}
+
+/* ---------- Footer / barre ---------- */
+footer{position:relative;z-index:2;text-align:center;padding:30px 20px 20px;font-size:12px;color:var(--dim)}
+footer b{color:var(--cyan);font-weight:500}
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:14px;
+  padding:12px 18px calc(12px + env(safe-area-inset-bottom));font-size:clamp(12.5px,3.5vw,15px);
+  background:rgba(4,5,13,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(90,162,255,.25);
+}
+.orb{width:22px;height:22px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#bfe4ff,#3f7bff 45%,#0b1a55 75%);box-shadow:0 0 14px rgba(90,162,255,.7)}
+.sepv{width:1px;height:22px;background:rgba(140,150,255,.3);flex:none}
+.bar-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+.bar-t .city{color:#6cb6ff}
+.bar-t .tm{color:#6cb6ff}
+
+/* ---------- Intro : flamme bleue ---------- */
+html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+#intro .intro-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 88%,#060c24 0%,#030308 62%)}
+#intro .intro-glow{
+  position:absolute;left:50%;bottom:-12%;width:90vmax;height:70vmax;margin-left:-45vmax;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(34,140,255,.55),rgba(100,70,255,.22) 45%,transparent 70%);will-change:transform,opacity;
+}
+#flame{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 85%}
+.intro-ui{position:absolute;inset:0;pointer-events:none;z-index:2}
+.i-top{position:absolute;top:calc(22px + env(safe-area-inset-top));left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.i-prompt{color:#fff;font-size:clamp(13px,3.6vw,16px);min-height:1.5em}
+.i-prompt .u{background:linear-gradient(90deg,#6cb6ff,#b58cff 70%,#ff8ad8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:600}
+.i-prompt .sep{color:var(--dim)}
+.i-skip{pointer-events:auto;font-family:var(--font);color:var(--dim);border:1px solid rgba(90,162,255,.4);background:rgba(10,14,35,.6);padding:5px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+.i-skip:hover{color:var(--cyan);border-color:var(--cyan)}
+.i-hint{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font-size:15px;color:var(--text);text-shadow:0 0 14px rgba(0,0,0,.9)}
+.i-hint .bk{color:var(--blue)}
+.i-hint .arr{display:inline-block;color:var(--cyan);animation:bob 1.8s ease-in-out infinite}
+.i-hint small{display:block;margin-top:6px;color:var(--dim);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.i-hint small b{color:var(--cyan);font-weight:500}
+#intro.open{opacity:0;pointer-events:none;transition:opacity 1.3s ease .1s}
+#intro.open #flame{transform:scale(1.35);transition:transform 1.5s ease}
+body.intro-on #home>*{opacity:0}
+.top,.bar{transition:opacity 1s ease}
+body.intro-on .top,body.intro-on .bar{opacity:0}
+body.site-in #home>*{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) backwards}
+body.site-in #home>*:nth-child(2){animation-delay:.1s}
+body.site-in #home>*:nth-child(3){animation-delay:.2s}
+body.site-in #home>*:nth-child(4){animation-delay:.3s}
+body.site-in #home>*:nth-child(5){animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:760px){
+  nav.links{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  fieldset.box{padding:6px 16px 22px}
+  .tbody{height:320px;font-size:12.5px}
+  .glow{display:none}
+  .ps .host{display:none}
+  #home{padding-top:80px}
+  .kv{gap:6px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="intro-bg"></div>
+  <div class="intro-glow" id="iglow"></div>
+  <canvas id="flame"></canvas>
+  <div class="intro-ui" id="iui">
+    <div class="i-top">
+      <div class="i-prompt"><span class="u">noren@dev</span><span class="sep">:~$</span> <span id="ityped"></span><span class="cursor"></span></div>
+      <button class="i-skip" id="iskip" type="button">passer →</button>
+    </div>
+    <div class="i-hint"><span class="bk">[</span> scroll <span class="arr">↓</span> <span class="bk">]</span><small>ignition <b id="ipct">0</b>%</small></div>
+  </div>
+</div>
+
+<canvas id="sky"></canvas>
+<div class="nebula"></div>
+<div class="glow" id="glow"></div>
+<div class="vignette"></div>
+<div class="scan"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a href="#home" class="logo"><span class="p">~/</span>noren<span class="u">_</span></a>
+    <nav class="links" id="nav">
+      <a href="#whoami">whoami</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#stack">stack</a>
+      <a href="#shell">shell</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home">
+  <div class="kicker"><b>●</b> développeur indépendant</div>
+  <pre class="banner" id="banner" aria-label="Noren"></pre>
+  <div class="hello"><span class="pf">&gt;</span> <span id="typed"></span><span class="cursor"></span></div>
+  <p class="tagline">applications et logiciels, développés en Rust et Python.</p>
+  <a class="scrollhint" href="#whoami"><i>[</i> scroll <span>↓</span> <i>]</i></a>
+</section>
+
+<main class="wrap">
+
+  <!-- WHOAMI -->
+  <section class="sect">
+    <fieldset class="box" id="whoami" data-play>
+      <legend>[ <span class="lg">whoami</span> ]</legend>
+      <div class="prompt"><span class="u">noren@dev</span><span class="sep">:~$</span> <span class="t" data-cmd="whoami"></span><span class="cur"></span></div>
+      <div class="out">
+<pre class="emblem" aria-hidden="true">_.-"""""-._
+/  .-----.  \
+|  (  <span class="core">@</span>  )  |
+\  '-----'  /
+'-._____.-'</pre>
+        <p class="big"><span class="hl">Noren</span> — Independent Software Developer. Je développe des applications et des logiciels.</p>
+        <dl class="kv">
+          <dt>nom</dt><dd>Noren</dd>
+          <dt>titre</dt><dd>Independent Software Developer</dd>
+          <dt>domaine</dt><dd>applications &amp; logiciels</dd>
+          <dt>langages</dt><dd>Rust · Python</dd>
+          <dt>assistance</dt><dd>Claude</dd>
+        </dl>
+      </div>
+
+    </fieldset>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sect">
+    <fieldset class="box" id="skills" data-play>
+      <legend>[ <span class="lg">skills</span> ]</legend>
+      <div class="prompt"><span class="u">noren@dev</span><span class="sep">:~$</span> <span class="t" data-cmd="cat skills.txt"></span><span class="cur"></span></div>
+      <div class="out">
+<pre class="a">
+<span class="gv">▸</span> développement d'applications
+<span class="gv">▸</span> développement de logiciels</pre>
+      </div>
+      <div class="prompt" data-after style="margin-top:30px"><span class="u g">noren@dev</span><span class="sep">:~$</span> <span class="t" data-cmd="ls languages/"></span><span class="cur"></span></div>
+      <div class="out">
+<pre class="a">
+<span class="gc">rust/</span>    <span class="gc">python/</span></pre>
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sect">
+    <fieldset class="box" id="projects" data-play>
+      <legend>[ <span class="lg">projects</span> ]</legend>
+      <div class="prompt"><span class="u">noren@dev</span><span class="sep">:~$</span> <span class="t" data-cmd="open github"></span><span class="cur"></span></div>
+      <div class="out">
+        <p class="big" style="margin-bottom:0">Mes projets sont publiés sur <span class="hl">GitHub</span>.</p>
+        <div class="cta"><a class="btn" href="https://github.com/norendev" target="_blank" rel="noopener noreferrer">github.com/norendev</a></div>
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- STACK -->
+  <section class="sect">
+    <fieldset class="box" id="stack" data-play>
+      <legend>[ <span class="lg">stack</span> ]</legend>
+      <div class="prompt"><span class="u">noren@dev</span><span class="sep">:~$</span> <span class="t" data-cmd="tree stack/"></span><span class="cur"></span></div>
+      <div class="out">
+<pre class="a"><span class="gc">stack/</span>
+<span class="gb">├── </span><span class="gv">langages/</span>
+<span class="gb">│   ├── </span>Rust
+<span class="gb">│   └── </span>Python
+<span class="gb">└── </span><span class="gv">assistant/</span>
+<span class="gb">    └── </span>Claude <span class="gd">· assistance au développement</span></pre>
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- SHELL -->
+  <section class="sect">
+    <fieldset class="box" id="shell">
+      <legend>[ <span class="lg">shell</span> ]</legend>
+      <div class="tbody" id="tout" aria-live="polite"></div>
+      <div class="pl">
+        <span class="ps"><span class="host">noren<span class="at">@</span>dev</span><span class="sg"> ~</span> <span class="pa">❯</span></span>
+        <input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Entrer une commande" placeholder="tape « help »">
+      </div>
+      <div class="quick" id="quick">
+        <button class="chip" data-c="help">help</button>
+        <button class="chip" data-c="banner">banner</button>
+        <button class="chip" data-c="skills">skills</button>
+        <button class="chip" data-c="projects">projects</button>
+        <button class="chip" data-c="tech">tech</button>
+        <button class="chip" data-c="contact">contact</button>
+        <button class="chip" data-c="neofetch">neofetch</button>
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sect">
+    <fieldset class="box" id="contact" data-play>
+      <legend>[ <span class="lg">contact</span> ]</legend>
+      <div class="prompt"><span class="u">noren@dev</span><span class="sep">:~$</span> <span class="t" data-cmd="cat links.txt"></span><span class="cur"></span></div>
+      <div class="out">
+<pre class="a">
+<span class="gd">github  </span><span class="gv">→</span> <a class="ln2" href="https://github.com/norendev" target="_blank" rel="noopener noreferrer">github.com/norendev</a>
+<span class="gd">tiktok  </span><span class="gv">→</span> <a class="ln2" href="https://www.tiktok.com/@noren.dev?_r=1&amp;_t=ZN-9BqbCwqHw0s" target="_blank" rel="noopener noreferrer">tiktok.com/@noren.dev</a></pre>
+        <div class="cta">
+          <a class="btn" href="https://github.com/norendev" target="_blank" rel="noopener noreferrer">github</a>
+          <a class="btn" href="https://www.tiktok.com/@noren.dev?_r=1&amp;_t=ZN-9BqbCwqHw0s" target="_blank" rel="noopener noreferrer">tiktok</a>
+        </div>
+      </div>
+    </fieldset>
+  </section>
+
+</main>
+
+<footer>
+  <div>──────── <b>exit 0</b> ────────</div>
+  <div style="margin-top:8px">© <span id="year">2026</span> Noren — Independent Software Developer.</div>
+</footer>
+
+<div class="bar" id="bar">
+  <span class="orb"></span><span class="sepv"></span>
+  <span class="bar-t" id="bart"><span class="city">noren</span> · heure locale <span class="tm">--:--</span></span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.className += " js";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FONT = "Menlo, Monaco, Consolas, 'Courier New', monospace";
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function sleep(ms){ return new Promise(function(res){ setTimeout(res, reduce ? 0 : ms); }); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(m){ return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]; }); }
+
+  /* ---------- Bannière ASCII ---------- */
+  var G = {
+    N: ["█   █","██  █","█ █ █","█  ██","█   █"],
+    O: [" ███ ","█   █","█   █","█   █"," ███ "],
+    R: ["████ ","█   █","████ ","█  █ ","█   █"],
+    E: ["█████","█    ","████ ","█    ","█████"]
+  };
+  var BANNER = [];
+  (function(){
+    var word = ["N","O","R","E","N"];
+    for (var r = 0; r < 5; r++){
+      BANNER.push(word.map(function(l){ return G[l][r]; }).join(" "));
+    }
+  })();
+  var bannerEl = document.getElementById("banner");
+  bannerEl.textContent = BANNER.join("\n");
+  function glitch(){
+    bannerEl.classList.add("fx");
+    setTimeout(function(){ bannerEl.classList.remove("fx"); }, 140);
+    setTimeout(function(){ bannerEl.classList.add("fx"); }, 220);
+    setTimeout(function(){ bannerEl.classList.remove("fx"); }, 320);
+  }
+  if (!reduce){ (function gl(){ setTimeout(function(){ glitch(); gl(); }, 4500 + Math.random() * 5000); })(); }
+  bannerEl.addEventListener("click", glitch);
+  bannerEl.addEventListener("mouseenter", glitch);
+
+  /* ---------- Ciel ASCII ---------- */
+  var canvas = document.getElementById("sky");
+  var ctx = canvas.getContext("2d");
+  var heroEl = document.getElementById("home");
+  var W = 0, H = 0, DPR = 1, CW = 7, CH = 15, FS = 12;
+  var dust = null, stars = [], clusters = [], crosses = [], shooters = [];
+  var px = 0, py = 0, pxT = 0, pyT = 0;
+  var curX = 0, curY = 0, curTX = 0, curTY = 0;
+  var PAL = ["201,207,230","201,207,230","201,207,230","232,194,138","143,176,255","34,230,255","166,107,255"];
+  var RAMP = " .`,:;!il><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    FS = W < 520 ? 11 : 12;
+    ctx.font = FS + "px " + FONT;
+    CW = ctx.measureText("M").width || 7;
+    CH = Math.round(FS * 1.3);
+
+    var n = Math.min(Math.floor(W * H / 9000), 160), i;
+    stars = [];
+    for (i = 0; i < n; i++){
+      var d = 1 + Math.floor(Math.random() * 3);
+      var set = d === 1 ? [".", ".", ","] : (d === 2 ? ["+", "*", "."] : ["+", "*", "*"]);
+      stars.push({
+        x: rnd(0, W), y: rnd(0, H), d: d,
+        g: set[Math.floor(Math.random() * set.length)],
+        c: PAL[Math.floor(Math.random() * PAL.length)],
+        a: rnd(.35, .95), s: rnd(.4, 1.4), p: rnd(0, 6.28), sw: Math.random() < .3
+      });
+    }
+    clusters = [];
+    var cs = ["...:", "::*", ":.:", ".::"];
+    for (i = 0; i < 3; i++){
+      clusters.push({ x: rnd(W * .1, W * .9), y: rnd(H * .1, H * .8), s: cs[Math.floor(Math.random() * cs.length)], c: i % 2 ? "34,230,255" : "166,107,255", p: rnd(0, 6) });
+    }
+    crosses = [
+      { x: W * .76, y: H * .1,  l: 3, v: 2, g: "*", c: "201,207,230", p: 0 },
+      { x: W * .16, y: H * .66, l: 2, v: 1, g: "+", c: "166,107,255", p: 2 },
+      { x: W * .42, y: H * .26, l: 2, v: 1, g: "*", c: "34,230,255",  p: 4 }
+    ];
+    if (!curTX){ curTX = W / 2; curTY = H * .52; curX = curTX; curY = curTY; }
+
+    dust = document.createElement("canvas");
+    dust.width = Math.round(W * DPR); dust.height = Math.round(H * DPR);
+    var dc = dust.getContext("2d");
+    dc.setTransform(DPR, 0, 0, DPR, 0, 0);
+    dc.font = FS + "px " + FONT;
+    var chars = "^\"',:;!~`.-";
+    for (var y = CH; y < H; y += CH){
+      for (var x = 0; x < W; x += CW){
+        if (Math.random() < .1){
+          dc.fillStyle = "rgba(120,150,255," + (.03 + Math.random() * .07).toFixed(3) + ")";
+          dc.fillText(chars.charAt(Math.floor(Math.random() * chars.length)), x, y);
+        }
+      }
+    }
+  }
+
+  function drawCross(cx, cy, len, vlen, g, rgb, a, pulse, glow){
+    var arm = Math.max(1, len + Math.round(pulse)), i, f;
+    for (i = 1; i <= arm; i++){
+      f = a * (1 - (i - 1) / (arm + 1));
+      ctx.fillStyle = "rgba(" + rgb + "," + f.toFixed(3) + ")";
+      ctx.fillText("-", cx - i * CW, cy);
+      ctx.fillText("-", cx + i * CW, cy);
+    }
+    for (i = 1; i <= vlen; i++){
+      f = a * (1 - (i - 1) / (vlen + 1));
+      ctx.fillStyle = "rgba(" + rgb + "," + f.toFixed(3) + ")";
+      ctx.fillText("|", cx, cy - i * CH);
+      ctx.fillText("|", cx, cy + i * CH);
+    }
+    ctx.fillStyle = "rgba(" + rgb + "," + a + ")";
+    if (glow){ ctx.shadowColor = "rgba(" + rgb + ",.9)"; ctx.shadowBlur = 10; }
+    ctx.fillText(g, cx, cy);
+    if (glow){ ctx.shadowBlur = 0; }
+  }
+
+  function drawTerrain(time, sy){
+    var heroH = heroEl.offsetHeight;
+    var base = heroH - sy;
+    if (base < 0) return;
+    var rows = W < 520 ? 11 : 15;
+    var cols = Math.ceil(W / CW) + 1;
+    var top = base - rows * CH;
+    if (top > H) return;
+    var fadeScroll = Math.max(0, Math.min(1, 1 - sy / (heroH * .9)));
+    for (var r = 0; r < rows; r++){
+      var y = top + r * CH + CH / 2;
+      if (y < -CH || y > H + CH) continue;
+      var f = (r + 1) / rows; f = f * f;
+      for (var c = 0; c < cols; c++){
+        var v = (Math.sin(c * .19 + time * .8 + r * .15) + Math.sin(c * .06 - r * .32 + time * .55) + Math.sin((c + r * 2.2) * .11 - time * .4) + 3) / 6;
+        var inten = v * f * 1.25;
+        if (inten < .1) continue;
+        if (inten > 1) inten = 1;
+        var ch = RAMP.charAt(Math.min(RAMP.length - 1, Math.floor(inten * (RAMP.length - 1))));
+        var m = (Math.sin(c * .025 + time * .25) + 1) / 2;
+        var rr = Math.round(90 + m * 76), gg = Math.round(150 - m * 43);
+        var al = (.08 + inten * .5 * fadeScroll);
+        ctx.fillStyle = "rgba(" + rr + "," + gg + ",255," + al.toFixed(2) + ")";
+        ctx.fillText(ch, c * CW + CW / 2, y);
+      }
+    }
+  }
+
+  function spawnShooter(){
+    var left = Math.random() < .5;
+    shooters.push({
+      x: left ? rnd(0, W * .5) : rnd(W * .5, W), y: rnd(0, H * .35),
+      vx: (left ? 1 : -1) * rnd(9, 14), vy: rnd(4, 6.5), life: 0, max: rnd(26, 40)
+    });
+  }
+
+  var last = 0;
+  function frame(t){
+    window.requestAnimationFrame(frame);
+    if (document.hidden) return;
+    if (t - last < 32) return;
+    last = t;
+    var time = t * .001;
+    var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+    px += (pxT - px) * .05; py += (pyT - py) * .05;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(dust, 0, 0, W, H);
+    ctx.font = FS + "px " + FONT;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    var i;
+    for (i = 0; i < stars.length; i++){
+      var s = stars[i];
+      var tw = reduce ? 1 : (.55 + .45 * Math.sin(time * s.s + s.p));
+      var x = ((s.x + px * s.d * 7) % W + W) % W;
+      var y = ((s.y - sy * .04 * s.d + py * s.d * 7) % H + H) % H;
+      var g = s.g;
+      if (s.sw && Math.sin(time * .6 + s.p) > .9){ g = g === "+" ? "*" : (g === "*" ? "+" : g); }
+      ctx.fillStyle = "rgba(" + s.c + "," + (s.a * tw).toFixed(3) + ")";
+      ctx.fillText(g, x, y);
+    }
+    for (i = 0; i < clusters.length; i++){
+      var cl = clusters[i];
+      var ca = .35 + .35 * Math.sin(time * .7 + cl.p);
+      ctx.fillStyle = "rgba(" + cl.c + "," + ca.toFixed(3) + ")";
+      ctx.fillText(cl.s, cl.x + px * 10, ((cl.y - sy * .05) % H + H) % H + py * 10);
+    }
+    drawTerrain(time, sy);
+
+    for (i = 0; i < crosses.length; i++){
+      var cr = crosses[i];
+      var yy = ((cr.y - sy * .06) % H + H) % H;
+      drawCross(cr.x + px * 12, yy + py * 12, cr.l, cr.v, cr.g, cr.c, .55, reduce ? 0 : Math.sin(time * 1.2 + cr.p), false);
+    }
+    curX += (curTX - curX) * .08; curY += (curTY - curY) * .08;
+    var cy2 = curY - sy;
+    if (cy2 > -80 && cy2 < H + 80){
+      drawCross(curX, cy2, 4, 2, "@", "34,230,255", .95, reduce ? 0 : Math.sin(time * 2) * .8, true);
+    }
+    if (!reduce){
+      if (Math.random() < .006 && shooters.length < 2) spawnShooter();
+      for (i = shooters.length - 1; i >= 0; i--){
+        var sh = shooters[i];
+        sh.x += sh.vx; sh.y += sh.vy; sh.life++;
+        var life = 1 - sh.life / sh.max;
+        if (life <= 0){ shooters.splice(i, 1); continue; }
+        for (var k = 0; k < 7; k++){
+          var chs = k === 0 ? "*" : (k < 3 ? "+" : (k < 5 ? "." : "'"));
+          ctx.fillStyle = "rgba(34,230,255," + (life * (1 - k / 7)).toFixed(3) + ")";
+          ctx.fillText(chs, sh.x - sh.vx * k * 1.5, sh.y - sh.vy * k * 1.5);
+        }
+      }
+    }
+    ctx.textAlign = "left";
+  }
+  resize();
+  var rzT = null;
+  window.addEventListener("resize", function(){ clearTimeout(rzT); rzT = setTimeout(resize, 120); });
+  function onPointer(e){
+    pxT = (e.clientX / W - .5) * 2; pyT = (e.clientY / H - .5) * 2;
+    curTX = e.clientX; curTY = e.clientY + (window.pageYOffset || 0);
+    gtx = e.clientX; gty = e.clientY;
+  }
+  var gx = 0, gy = 0, gtx = window.innerWidth / 2, gty = window.innerHeight / 3;
+  window.addEventListener("pointermove", onPointer);
+  window.addEventListener("pointerdown", onPointer);
+  window.addEventListener("deviceorientation", function(e){
+    if (e.gamma == null) return;
+    pxT = Math.max(-1, Math.min(1, e.gamma / 30));
+    pyT = Math.max(-1, Math.min(1, (e.beta - 40) / 30));
+  });
+  window.requestAnimationFrame(frame);
+
+  var glowEl = document.getElementById("glow");
+  (function gl(){
+    gx += (gtx - gx) * .08; gy += (gty - gy) * .08;
+    glowEl.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
+    window.requestAnimationFrame(gl);
+  })();
+
+  /* ---------- Intro : flamme bleue ASCII pilotée par le scroll ---------- */
+  (function intro(){
+    var el = document.getElementById("intro");
+    if (!el) return;
+    var html = document.documentElement, body = document.body;
+    if (reduce){ el.parentNode.removeChild(el); return; }
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e0){}
+    window.scrollTo(0, 0);
+    html.classList.add("lock");
+    body.classList.add("intro-on");
+
+    var cv = document.getElementById("flame"), c = cv.getContext("2d");
+    var ui = document.getElementById("iui"), bg = el.querySelector(".intro-bg"), glowI = document.getElementById("iglow");
+    var pctEl = document.getElementById("ipct"), typedI = document.getElementById("ityped");
+    var w = 0, h = 0, fs = 14, cw = 8, chh = 16, cols = 0, rows = 0, heat = null;
+    var RAMP2 = " .:-=+*#%@";
+    function lerp(a, b, t){ return a + (b - a) * t; }
+    function ss(t){ t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+
+    var stops = [[0, 70, 60, 220], [.4, 50, 140, 255], [.75, 34, 230, 255], [1, 225, 250, 255]];
+    var pal = [];
+    (function(){
+      for (var i = 0; i < 32; i++){
+        var v = i / 31, col = [225, 250, 255];
+        for (var k = 1; k < stops.length; k++){
+          if (v <= stops[k][0]){
+            var a = stops[k - 1], b = stops[k], t = (v - a[0]) / (b[0] - a[0]);
+            col = [lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t)];
+            break;
+          }
+        }
+        pal.push("rgba(" + Math.round(col[0]) + "," + Math.round(col[1]) + "," + Math.round(col[2]) + "," + Math.min(1, .28 + v).toFixed(2) + ")");
+      }
+    })();
+
+    function size(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      cv.style.width = w + "px"; cv.style.height = h + "px";
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fs = w < 520 ? 13 : 15;
+      c.font = fs + "px " + FONT;
+      cw = c.measureText("M").width || 8;
+      chh = Math.round(fs * 1.2);
+      cols = Math.ceil(w / cw) + 1;
+      rows = Math.ceil(h / chh) + 1;
+      heat = new Float32Array(cols * rows);
+    }
+    size();
+    window.addEventListener("resize", size);
+
+    var p = .04, target = .04, lastInput = performance.now(), done = false, stopped = false, raf = 0;
+
+    function step(){
+      var base = Math.min(rows - 1, Math.floor(lerp(rows * .74, rows - 1, p * p)));
+      var half = lerp(3, cols * .62, Math.pow(p, 1.6));
+      var hgt = Math.max(6, base * lerp(.22, 1.7, p));
+      var d = 2 / hgt, mid = cols / 2, x, y, i;
+      for (i = (base + 1) * cols; i < heat.length; i++){ heat[i] = 0; }
+      for (x = 0; x < cols; x++){
+        var dx = Math.abs(x - mid);
+        var s = dx < half ? (1 - Math.pow(dx / half, 2) * .55) : 0;
+        heat[base * cols + x] = s * (.82 + Math.random() * .18);
+      }
+      for (y = 0; y < base; y++){
+        var rb = y * cols, below = (y + 1) * cols;
+        for (x = 0; x < cols; x++){
+          var xs = x + ((Math.random() * 3) | 0) - 1;
+          if (xs < 0) xs = 0; else if (xs >= cols) xs = cols - 1;
+          var v = heat[below + xs] - Math.random() * d;
+          heat[rb + x] = v > 0 ? v : 0;
+        }
+      }
+    }
+    function draw(){
+      c.clearRect(0, 0, w, h);
+      c.textAlign = "center"; c.textBaseline = "middle";
+      for (var y = 0; y < rows; y++){
+        var yy = y * chh + chh / 2;
+        for (var x = 0; x < cols; x++){
+          var v = heat[y * cols + x];
+          if (v < .05) continue;
+          var chr = RAMP2.charAt(Math.min(RAMP2.length - 1, (v * RAMP2.length) | 0));
+          if (chr === " ") continue;
+          c.fillStyle = pal[Math.min(31, (v * 31) | 0)];
+          c.fillText(chr, x * cw + cw / 2, yy);
+        }
+      }
+    }
+
+    function bump(dp){
+      if (done) return;
+      target = Math.min(1, Math.max(0, target + dp));
+      lastInput = performance.now();
+    }
+    var ty = null;
+    function onWheel(e){ e.preventDefault(); bump(e.deltaY * .0009); }
+    function onTouchStart(e){ ty = e.touches[0].clientY; lastInput = performance.now(); }
+    function onTouchMove(e){
+      e.preventDefault();
+      var y = e.touches[0].clientY;
+      if (ty !== null) bump((ty - y) * .0022);
+      ty = y;
+    }
+    function onKey(e){
+      var k = e.key;
+      if (k === "ArrowDown" || k === "PageDown" || k === " " || k === "Enter"){ e.preventDefault(); bump(.12); }
+      else if (k === "ArrowUp" || k === "PageUp"){ e.preventDefault(); bump(-.12); }
+      else if (k === "Escape"){ target = 1; lastInput = performance.now(); }
+    }
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKey);
+    el.addEventListener("click", function(){ bump(.1); });
+    document.getElementById("iskip").addEventListener("click", function(e){
+      e.stopPropagation(); target = 1; lastInput = performance.now();
+    });
+
+    function cleanup(){
+      stopped = true;
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("resize", size);
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
+    function finish(){
+      if (done) return;
+      done = true;
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+      html.classList.remove("lock");
+      window.scrollTo(0, 0);
+      el.classList.add("open");
+      body.classList.remove("intro-on");
+      body.classList.add("site-in");
+      setTimeout(cleanup, 1700);
+    }
+
+    var lastT = 0, acc = 0;
+    function loop(t){
+      if (stopped) return;
+      raf = window.requestAnimationFrame(loop);
+      var dt = Math.min(.1, (t - lastT) / 1000); lastT = t;
+      if (!done && performance.now() - lastInput > 2200){ target = Math.min(1, target + dt * .16); }
+      p += (target - p) * Math.min(1, dt * 5);
+      acc += dt;
+      if (acc < .033) return;
+      acc = 0;
+      step(); draw();
+      ui.style.opacity = Math.max(0, 1 - p * 1.6).toFixed(3);
+      bg.style.opacity = (1 - ss((p - .68) / .3)).toFixed(3);
+      glowI.style.opacity = Math.min(1, .25 + p * .9).toFixed(3);
+      glowI.style.transform = "scale(" + (.35 + p * 1.2).toFixed(3) + ")";
+      pctEl.textContent = Math.round(p * 100);
+      if (!done && target >= 1 && p > .985) finish();
+    }
+    raf = window.requestAnimationFrame(loop);
+
+    var cmdText = "./ignite --blue", ti = 0;
+    (function tt(){
+      if (done) return;
+      ti++; typedI.textContent = cmdText.slice(0, ti);
+      if (ti < cmdText.length) setTimeout(tt, 70 + Math.random() * 50);
+    })();
+  })();
+
+  /* ---------- Rôle tapé ---------- */
+  var roles = ["independent software developer", "développeur d'applications", "développeur de logiciels", "Rust & Python"];
+  var typedEl = document.getElementById("typed");
+  var ri = 0, ci = 0, del = false;
+  function typeLoop(){
+    var w = roles[ri];
+    if (!del){
+      ci++; typedEl.textContent = w.slice(0, ci);
+      if (ci === w.length){ del = true; return setTimeout(typeLoop, 1700); }
+      return setTimeout(typeLoop, 65 + Math.random() * 50);
+    }
+    ci--; typedEl.textContent = w.slice(0, ci);
+    if (ci === 0){ del = false; ri = (ri + 1) % roles.length; return setTimeout(typeLoop, 350); }
+    return setTimeout(typeLoop, 30);
+  }
+  if (reduce){ typedEl.textContent = roles[0]; } else { typeLoop(); }
+
+  /* ---------- Séquences de frappe ---------- */
+  function typeInto(el, text){
+    return new Promise(function(res){
+      var p = el.parentNode;
+      if (reduce){ el.textContent = text; return res(); }
+      p.classList.add("typing");
+      var i = 0;
+      (function tick(){
+        i++; el.textContent = text.slice(0, i);
+        if (i >= text.length){ p.classList.remove("typing"); return res(); }
+        setTimeout(tick, 32 + Math.random() * 38);
+      })();
+    });
+  }
+  var hooks = {};
+  async function playBox(box){
+    var prompts = box.querySelectorAll(".prompt");
+    for (var i = 0; i < prompts.length; i++){
+      var t = prompts[i].querySelector(".t");
+      await typeInto(t, t.getAttribute("data-cmd"));
+      await sleep(180);
+      var out = prompts[i].nextElementSibling;
+      if (out && out.classList.contains("out")){
+        out.classList.add("show");
+        var h = out.getAttribute("data-on");
+        if (h && hooks[h]) hooks[h](out);
+        await sleep(520);
+      }
+    }
+  }
+  function showAll(box){
+    var prompts = box.querySelectorAll(".prompt");
+    Array.prototype.forEach.call(prompts, function(p){
+      var t = p.querySelector(".t"); t.textContent = t.getAttribute("data-cmd");
+      var out = p.nextElementSibling;
+      if (out && out.classList.contains("out")){
+        out.classList.add("show");
+        var h = out.getAttribute("data-on");
+        if (h && hooks[h]) hooks[h](out);
+      }
+    });
+  }
+
+  /* ---------- Observateur ---------- */
+  var boxes = document.querySelectorAll("fieldset[data-play]");
+  var shellBox = document.getElementById("shell");
+  var booted = false;
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        if (en.target === shellBox){ if (!booted){ booted = true; boot(); } }
+        else { playBox(en.target); }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+    Array.prototype.forEach.call(boxes, function(b){ io.observe(b); });
+    io.observe(shellBox);
+  } else {
+    Array.prototype.forEach.call(boxes, showAll);
+    booted = true; boot();
+  }
+
+  /* ---------- Nav active ---------- */
+  var navLinks = document.querySelectorAll("#nav a");
+  var secIds = ["whoami", "skills", "projects", "stack", "shell", "contact"];
+  function onScroll(){
+    var y = window.pageYOffset + window.innerHeight * .4, cur = null;
+    secIds.forEach(function(id){ var s = document.getElementById(id); if (s && s.getBoundingClientRect().top + window.pageYOffset <= y) cur = id; });
+    for (var i = 0; i < navLinks.length; i++){
+      navLinks[i].classList.toggle("on", navLinks[i].getAttribute("href") === "#" + cur);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- Barre du bas : heure locale ---------- */
+  var barT = document.getElementById("bart");
+  function renderBar(){
+    var n = new Date();
+    var t = ("0" + n.getHours()).slice(-2) + ":" + ("0" + n.getMinutes()).slice(-2);
+    barT.innerHTML = '<span class="city">noren</span> · heure locale <span class="tm">' + t + '</span>';
+  }
+  renderBar();
+  setInterval(renderBar, 15000);
+
+  /* ---------- Terminal interactif ---------- */
+  var out = document.getElementById("tout");
+  var inp = document.getElementById("cmd");
+  var history = [], hi = 0, busy = false;
+
+  function print(html, cls){
+    var d = document.createElement("div");
+    d.className = "ln" + (cls ? " " + cls : "");
+    d.innerHTML = html;
+    out.appendChild(d);
+    out.scrollTop = out.scrollHeight;
+  }
+  function gap(){ print("", "gap"); }
+  function printLines(lines, delay){
+    return lines.reduce(function(p, l){
+      return p.then(function(){ print(l); return sleep(delay == null ? 28 : delay); });
+    }, Promise.resolve());
+  }
+
+  var files = {
+    "about.txt": ["<span class='c'>Noren</span> — Independent Software Developer.", "Développement d'applications et de logiciels."],
+    "skills.txt": ["<span class='v'>▸</span> développement d'applications", "<span class='v'>▸</span> développement de logiciels"]
+  };
+  var GH = "<a href='https://github.com/norendev' target='_blank' rel='noopener noreferrer'>github.com/norendev</a>";
+  var TT = "<a href='https://www.tiktok.com/@noren.dev?_r=1&amp;_t=ZN-9BqbCwqHw0s' target='_blank' rel='noopener noreferrer'>tiktok.com/@noren.dev</a>";
+
+  var commands = {
+    help: function(){
+      return [
+        "<span class='w'>commandes disponibles</span>", "",
+        "  <span class='c'>about</span>      qui suis-je",
+        "  <span class='c'>whoami</span>     identité",
+        "  <span class='c'>skills</span>     spécialités",
+        "  <span class='c'>langs</span>      langages",
+        "  <span class='c'>projects</span>   projets",
+        "  <span class='c'>tech</span>       stack",
+        "  <span class='c'>contact</span>    liens",
+        "  <span class='c'>banner</span>     afficher le logo ASCII",
+        "  <span class='c'>neofetch</span>   infos système",
+        "  <span class='c'>ls</span> / <span class='c'>cat</span> &lt;fichier&gt;",
+        "  <span class='c'>theme</span>      changer l'ambiance",
+        "  <span class='c'>date</span>  <span class='c'>history</span>  <span class='c'>clear</span>", "",
+        "<span class='d'>astuces : ↑ ↓ historique · Tab complétion</span>"
+      ];
+    },
+    about: function(){
+      return [
+        "<span class='v'>▍</span><span class='w'>À propos</span>", "",
+        "<span class='c'>Noren</span> — Independent Software Developer.",
+        "Je développe des applications et des logiciels en Rust et Python,",
+        "avec Claude comme assistance au développement."
+      ];
+    },
+    whoami: function(){
+      return ["<span class='c'>noren</span>", "<span class='d'>independent software developer</span>"];
+    },
+    skills: function(){
+      return [
+        "<span class='v'>▍</span><span class='w'>Spécialités</span>", "",
+        "<span class='v'>▸</span> développement d'applications",
+        "<span class='v'>▸</span> développement de logiciels"
+      ];
+    },
+    langs: function(){
+      return ["<span class='v'>▍</span><span class='w'>Langages</span>", "", "<span class='c'>Rust</span>", "<span class='c'>Python</span>"];
+    },
+    projects: function(){
+      return ["<span class='v'>▍</span><span class='w'>Projets</span>", "", "Mes projets sont publiés sur GitHub :", GH];
+    },
+    tech: function(){
+      return [
+        "<span class='v'>▍</span><span class='w'>Stack</span>", "",
+        "<span class='d'>langages  </span> Rust · Python",
+        "<span class='d'>assistant </span> Claude"
+      ];
+    },
+    contact: function(){
+      return ["<span class='v'>▍</span><span class='w'>Liens</span>", "", "<span class='c'>github</span>  " + GH, "<span class='c'>tiktok</span>  " + TT];
+    },
+    banner: function(){
+      return [""].concat(BANNER.map(function(l){ return "<span class='c'>" + l + "</span>"; })).concat(["", "<span class='d'>  independent software developer.</span>"]);
+    },
+    neofetch: function(){
+      return [
+        "<span class='c'>  _.-\"\"\"\"\"-._ </span> <span class='w'>noren</span><span class='d'>@</span><span class='w'>dev</span>",
+        "<span class='c'> /  .-----.  \\</span> <span class='d'>──────────────</span>",
+        "<span class='c'> |  (  </span><span class='w'>@</span><span class='c'>  )  |</span> <span class='v'>Rôle</span>       indépendant",
+        "<span class='c'> \\  '-----'  /</span> <span class='v'>Langages</span>   Rust · Python",
+        "<span class='c'>  '-._____.-' </span> <span class='v'>Assistant</span>  Claude",
+        "                <span class='v'>Uptime</span>     " + Math.floor(performance.now() / 1000) + " s"
+      ];
+    },
+    ls: function(){
+      return ["<span class='c'>about.txt</span>   <span class='c'>skills.txt</span>   <span class='v'>languages/</span>"];
+    },
+    date: function(){ return [new Date().toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "medium" })]; },
+    history: function(){
+      if (!history.length) return ["<span class='d'>historique vide</span>"];
+      return history.map(function(h, i){ return "<span class='d'>" + (i + 1) + "</span>  " + esc(h); });
+    }
+  };
+
+  var themeIdx = 0;
+  var themes = [
+    { cyan: "#22e6ff", violet: "#a66bff", n: "cyan / violet" },
+    { cyan: "#5dffb0", violet: "#22e6ff", n: "matrix" },
+    { cyan: "#ff5fd2", violet: "#a66bff", n: "synthwave" }
+  ];
+
+  function runCommand(raw){
+    var line = raw.trim();
+    var parts = line.split(/\s+/);
+    var cmd = parts[0].toLowerCase();
+    var arg = parts.slice(1).join(" ");
+    if (!cmd) return Promise.resolve();
+    if (cmd === "clear"){ out.innerHTML = ""; return Promise.resolve(); }
+    if (cmd === "theme"){
+      themeIdx = (themeIdx + 1) % themes.length;
+      var th = themes[themeIdx];
+      document.documentElement.style.setProperty("--cyan", th.cyan);
+      document.documentElement.style.setProperty("--violet", th.violet);
+      print("thème actif : <span class='c'>" + th.n + "</span>");
+      return Promise.resolve();
+    }
+    if (cmd === "cat"){
+      if (!arg){ print("<span class='p'>cat : fichier manquant</span>"); return Promise.resolve(); }
+      var f = files[arg.toLowerCase()];
+      if (f) return printLines(f);
+      print("<span class='p'>cat : " + esc(arg) + " : aucun fichier de ce type</span>");
+      return Promise.resolve();
+    }
+    if (cmd === "echo"){ print(esc(arg)); return Promise.resolve(); }
+    if (commands.hasOwnProperty(cmd)) return printLines(commands[cmd](), 28);
+    print("<span class='p'>zsh : commande introuvable :</span> " + esc(cmd) + " <span class='d'>— tape « help »</span>");
+    return Promise.resolve();
+  }
+
+  function submit(raw){
+    if (busy) return;
+    busy = true;
+    var shown = raw.trim();
+    if (shown) history.push(shown);
+    hi = history.length;
+    print("<span class='gr'>❯</span> <span class='w'>" + esc(raw) + "</span>");
+    runCommand(raw).then(function(){
+      if (shown && shown.split(/\s+/)[0] !== "clear") gap();
+      busy = false;
+    });
+  }
+
+  inp.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+      var v = inp.value; inp.value = ""; submit(v);
+    } else if (e.key === "ArrowUp"){
+      e.preventDefault();
+      if (hi > 0){ hi--; inp.value = history[hi]; }
+    } else if (e.key === "ArrowDown"){
+      e.preventDefault();
+      if (hi < history.length - 1){ hi++; inp.value = history[hi]; } else { hi = history.length; inp.value = ""; }
+    } else if (e.key === "Tab"){
+      e.preventDefault();
+      var cur = inp.value.toLowerCase();
+      if (!cur) return;
+      var all = Object.keys(commands).concat(["clear", "theme", "cat", "echo"]);
+      var m = all.filter(function(c){ return c.indexOf(cur) === 0; });
+      if (m.length === 1){ inp.value = m[0]; }
+      else if (m.length > 1){ print("<span class='d'>" + m.join("  ") + "</span>"); }
+    } else if (e.key === "l" && e.ctrlKey){
+      e.preventDefault(); out.innerHTML = "";
+    }
+  });
+  out.addEventListener("click", function(e){
+    if (e.target.tagName !== "A"){ inp.focus({ preventScroll: true }); }
+  });
+  var chips = document.querySelectorAll("#quick .chip");
+  Array.prototype.forEach.call(chips, function(ch){
+    ch.addEventListener("click", function(){ submit(ch.getAttribute("data-c")); });
+  });
+
+  function boot(){
+    busy = true;
+    printLines([
+      "<span class='d'>[  0.000 ]</span> initialisation du shell...",
+      "<span class='d'>[  0.320 ]</span> profil <span class='c'>noren</span> ........ <span class='gr'>OK</span>",
+      ""
+    ], 240).then(function(){
+      return printLines([
+        "<span class='w'>Bienvenue sur le shell de Noren.</span>",
+        "<span class='d'>Tape</span> <span class='c'>help</span> <span class='d'>ou touche un raccourci ci-dessous.</span>",
+        ""
+      ], 140);
+    }).then(function(){ busy = false; });
+  }
+})();
+</script>
+</body>
+</html>
